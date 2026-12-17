@@ -1,0 +1,9 @@
+Lab Exam Lockdown - Day 1 experiments (Windows 11, Python 3.14.7)
+
+E1: waiting for work, busy waiting vs semaphore (100 items, one every 20 ms)
+  busy waiting  CPU used   3.28 s of 3.33 s ( 98.6 %)   average delay   0.06 ms
+  semaphore     CPU used   0.00 s of 2.08 s (  0.0 %)   average delay   0.21 ms
+
+E2: writer wait with 6 busy readers (3 seconds each)
+  OS lock          writes  31   average wait    46.3 ms   longest wait  1326.5 ms   reads 5914
+  writer-priority  writes  55   average wait     2.4 ms   longest wait     3.6 ms   reads 5881

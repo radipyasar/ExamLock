@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "additionalDirectories": [
+      "C:\\Projects\\examlock_reference"
+    ],
+    "allow": [
+      "Bash(python check_setup.py)",
+      "Bash(python -m unittest *)",
+      "Bash(python -m py_compile *)",
+      "Bash(python tests/test_*)",
+      "Bash(python tools/bench_sync.py)",
+      "Bash(python tools/bench_engine.py *)",
+      "Bash(python tools/os_probe.py)",
+      "PowerShell(python check_setup.py)",
+      "PowerShell(python -m unittest *)",
+      "PowerShell(python -m py_compile *)",
+      "PowerShell(python tests/test_*)",
+      "PowerShell(python tools/bench_sync.py)",
+      "PowerShell(python tools/bench_engine.py *)",
+      "PowerShell(python tools/os_probe.py)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(cp /c/Projects/examlock_reference/*)",
+      "PowerShell(Copy-Item C:\\Projects\\examlock_reference\\*)"
+    ],
+    "ask": [
+      "Bash(python run_exam.py *)",
+      "Bash(python main.py *)",
+      "Bash(python tests/live_check.py *)",
+      "Bash(python tools/os_probe.py --freeze-test)",
+      "PowerShell(python run_exam.py *)",
+      "PowerShell(python main.py *)",
+      "PowerShell(python tests/live_check.py *)",
+      "PowerShell(python tools/os_probe.py --freeze-test)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(pip install *)",
+      "PowerShell(pip install *)"
+    ],
+    "deny": [
+      "Bash(taskkill *)",
+      "Bash(wmic *)",
+      "PowerShell(taskkill *)",
+      "PowerShell(Stop-Process *)",
+      "PowerShell(wmic *)"
+    ]
+  }
+}
