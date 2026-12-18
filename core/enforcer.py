@@ -62,8 +62,10 @@ class Enforcer(threading.Thread):
         self.approved = set()
         self.frozen = {}
         self.frozen_lock = RankedLock(FROZEN_RANK, "frozen")
+        self.usb_done = set()
     # ^ approved = PIDs of new processes we allowed (their children may be
     #   allowed too). frozen = {pid: name} of apps we froze but did not close.
+    #   usb_done = drives already ejected or reported (no second log line).
 
     def log(self, kind, name, detail, reaction_ms=None, pid=None):
         self.log_buffer.put(make_entry(kind, name, detail, reaction_ms, pid))
@@ -141,10 +143,22 @@ class Enforcer(threading.Thread):
 
     def on_usb(self, event):
         drive = event["name"]
+        if event.get("try", 1) == 1:
+            self.usb_done.discard(drive)
+        if drive in self.usb_done:
+            return
+        # ^ Try 1 = the stick was just plugged in, so it starts fresh. A stick
+        #   that was already ejected or reported is not handled again.
         if self.rules.option("block_usb"):
             ok, message = self.sys.eject_drive(drive)
+            if not ok and not event.get("last_try", True):
+                return
         else:
             message = "USB drive found (USB blocking is off)"
+        # ^ If the eject failed and more tries are coming, we say nothing yet:
+        #   the watcher sends the stick again in 2 s. Only a success, or the
+        #   LAST failed try, is logged, so the teacher sees one line per stick.
+        self.usb_done.add(drive)
         self.stats.add("usb")
         self.log("usb", drive, message)
 

@@ -38,7 +38,7 @@
 |---|---|---|
 | UI (main) thread | `main.py` / `run_exam.py` | Window or console; the teacher's actions; reads `report()` every 500 ms |
 | process watcher | `core/watchers.py` | Snapshot diff: new PIDs -> events. Adaptive: 50 ms after activity, 500 ms after 5 calm s |
-| usb watcher | `core/watchers.py` | New removable drive letters -> events (every 500 ms) |
+| usb watcher | `core/watchers.py` | New removable drive letters -> events (every 500 ms); a stick still there is sent again every 2 s, at most 5 tries (Windows may be busy with a new stick); the enforcer logs only the success or the last failed try |
 | clipboard watcher | `core/watchers.py` | Clipboard sequence number changed and has data -> event (every 250 ms) |
 | enforcer | `core/enforcer.py` | The ONLY thread that freezes/closes processes, ejects drives, empties the clipboard |
 | logger | `core/logger.py` | The ONLY thread that writes SQLite; tells the window/console about each entry |

@@ -16,7 +16,7 @@
 | Notepad is not blocked on Windows 11 | New Notepad is a Store app; its process is `Notepad.exe` in `C:\Program Files\WindowsApps\...` | Names are compared in lower case, so `notepad.exe` matches; check the log line for its real name and add that name to the blocked list |
 | "failed ... could NOT freeze it" | The app runs as administrator (e.g. Task Manager) and the lockdown does not | Run the lockdown from an administrator PowerShell |
 | USB: "could not open E: (error 5 ...)" | Access denied: opening a whole volume needs admin | Run as administrator |
-| USB: "files on it are open, so it was NOT ejected" | `FSCTL_LOCK_VOLUME` failed: a file or Explorer window on the stick is open | Close files/Explorer on the stick; by design we never force it |
+| USB: "files on it are open, so it was NOT ejected" | `FSCTL_LOCK_VOLUME` failed 5 times in about 8 s: a file or Explorer window on the stick is open (the first seconds after plugging in, when Windows scans the stick, are covered by the retries) | Close files/Explorer on the stick, then unplug and plug it in again; by design we never force it |
 | Clipboard not emptied | Another app held the clipboard 5 times in a row | Rare; copy again |
 | Window: `This plugin does not support...` / no window | Remote desktop/offscreen environment | Run on the laptop's own screen |
 | "already running" but nothing is running | A crashed copy still holds the named mutex | Close leftover `python.exe` in Task Manager (when no exam runs), then start again |

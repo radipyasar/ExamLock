@@ -103,24 +103,40 @@ class ProcessWatcher(Watcher):
 
 class UsbWatcher(Watcher):
     """Finds removable drives (USB sticks). Drives already plugged in at the
-    start count as new too, so they are handled at once."""
+    start count as new too, so they are handled at once. A stick that is still
+    there is sent again (at most 5 tries, 2 s apart), because Windows may still
+    be busy with a new stick and refuse the first eject."""
 
-    def __init__(self, buffer, sysapi, interval=0.5):
+    def __init__(self, buffer, sysapi, interval=0.5, tries=5, retry_after=2.0):
         super().__init__("usb watcher", buffer, sysapi, interval)
-        self.known = set()
+        self.tries = tries
+        self.retry_after = retry_after
+        self.known = {}
+    # ^ known = {drive: (tries sent so far, when the last try was sent)}.
 
     def setup(self):
-        self.known = set()
+        self.known = {}
 
     def check(self):
         drives = self.sys.removable_drives()
-        for drive in sorted(drives - self.known):
-            if self.send({"type": "usb", "name": drive}):
-                self.known.add(drive)
-        self.known &= drives
-    # ^ A drive letter that was not there last time = a drive was plugged in.
-    #   When the drive is gone (ejected or pulled out) we forget it, so it is
-    #   reported again if it comes back.
+        now = time.monotonic()
+        for drive in sorted(drives):
+            sent, last = self.known.get(drive, (0, 0.0))
+            if sent >= self.tries or (sent and now - last < self.retry_after):
+                continue
+            event = {"type": "usb", "name": drive, "try": sent + 1,
+                     "last_try": sent + 1 == self.tries}
+            if self.send(event):
+                self.known[drive] = (sent + 1, now)
+        # ^ A drive letter that was not there before = a stick was plugged in:
+        #   try 1. If the stick is still there 2 s later (the eject did not
+        #   work, for example because Windows was still scanning it), it is
+        #   sent again as try 2, and so on, at most 5 times (about 8 s).
+        for drive in list(self.known):
+            if drive not in drives:
+                del self.known[drive]
+    # ^ When the drive is gone (ejected or pulled out) we forget it, so it is
+    #   reported again (from try 1) if it comes back.
 
 
 class ClipboardWatcher(Watcher):

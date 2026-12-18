@@ -1,0 +1,30 @@
+time,what,app,details,reaction_ms
+2026-12-19 04:38:06,started,,exam started (administrator: yes),
+2026-12-19 04:38:06,clipboard,,clipboard emptied at the start,
+2026-12-19 04:38:23,blocked,notepad.exe,"in the always-blocked list; frozen, then closed",66
+2026-12-19 04:38:29,blocked,notepad.exe,"in the always-blocked list; frozen, then closed",68
+2026-12-19 04:38:33,blocked,notepad.exe,"in the always-blocked list; frozen, then closed",32
+2026-12-19 04:38:36,blocked,notepad.exe,"in the always-blocked list; frozen, then closed",45
+2026-12-19 04:38:39,blocked,notepad.exe,"in the always-blocked list; frozen, then closed",55
+2026-12-19 04:38:41,blocked,notepad.exe,"in the always-blocked list; frozen, then closed",7
+2026-12-19 04:38:47,blocked,notepad.exe,"in the always-blocked list; frozen, then closed",130
+2026-12-19 04:38:50,blocked,notepad.exe,"in the always-blocked list; frozen, then closed",24
+2026-12-19 04:38:52,blocked,notepad.exe,"in the always-blocked list; frozen, then closed",56
+2026-12-19 04:38:54,blocked,notepad.exe,"in the always-blocked list; frozen, then closed",56
+2026-12-19 04:39:18,blocked,notepad.exe,in the always-blocked list; frozen (the teacher can allow or close it),304
+2026-12-19 04:40:00,allowed,notepad.exe,allowed by the teacher and unfrozen,
+2026-12-19 04:41:48,blocked,charmap.exe,in the always-blocked list; frozen (the teacher can allow or close it),499
+2026-12-19 04:43:30,blocked,mspaint.exe,in the always-blocked list; frozen (the teacher can allow or close it),342
+2026-12-19 04:44:05,blocked,taskmgr.exe,in the always-blocked list; frozen (the teacher can allow or close it),80
+2026-12-19 04:44:05,blocked,taskmgr.exe,in the always-blocked list; frozen (the teacher can allow or close it),9
+2026-12-19 04:44:34,allowed,powershell.exe,in the allowed list,
+2026-12-19 04:45:20,clipboard,,copy blocked: clipboard emptied,
+2026-12-19 04:46:27,allowed,python.exe,in the allowed list,
+2026-12-19 04:46:27,allowed,python.exe,in the allowed list,
+2026-12-19 04:46:37,allowed,git.exe,in the allowed list,
+2026-12-19 04:46:37,allowed,git.exe,in the allowed list,
+2026-12-19 04:46:37,allowed,git.exe,in the allowed list,
+2026-12-19 04:46:37,allowed,git.exe,in the allowed list,
+2026-12-19 04:46:38,allowed,git.exe,in the allowed list,
+2026-12-19 04:47:40,resumed,,2 frozen app(s) unfrozen at the end,
+2026-12-19 04:47:40,stopped,,exam stopped,

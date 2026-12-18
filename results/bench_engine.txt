@@ -1,0 +1,14 @@
+Lab Exam Lockdown - Day 3 experiments (Windows 11, Python 3.14.7)
+
+E3: checking for new processes (30 s per row, bursts of 3 test processes)
+  fixed 50 ms      checks   449   CPU busy 20.92 %   delay average     37 ms   longest     55 ms   (n=9)
+  fixed 500 ms     checks    59   CPU busy  2.67 %   delay average    270 ms   longest    492 ms   (n=9)
+  adaptive 50/500  checks   197   CPU busy  8.92 %   delay average    107 ms   longest    490 ms   (n=9)
+
+E4: writing 500 log entries into SQLite
+  group size   1       1373 ms   commits  500     2.746 ms per entry
+  group size  50         43 ms   commits   10     0.086 ms per entry
+
+E5: the cost of one check
+  process list (snapshot) of 279 processes: 9.43 ms
+  full details of ALL 279 processes: 11.9 ms (we only do this for NEW processes)
