@@ -36,7 +36,9 @@ password check and the USB test are done too)
 - [ ] Block C: report written
       (done so far: `docs/App_Test_Report.pdf`, a 9-page test report, also on the
       Desktop; the full project report from docs/REPORT.md is still to write.
-      Open item in it: W14 "Export log (CSV)" button not confirmed yet)
+      W14 "Export log (CSV)" confirmed on 2026-12-19 19:43:
+      `data/exam_2026-12-19_04-48-31.csv`, header + 5 rows = the database; all test
+      cases in the test report now PASS)
 - [ ] Block D: slides, demo rehearsed, backup video, final push
 
 ## My results (fill in)
