@@ -12,6 +12,10 @@ threads) and then **closed**. USB sticks are **ejected**, copy and paste is
 window, together with the reaction time (from "the app started" to "the app was
 frozen").
 
+## Youtube Link
+
+https://youtu.be/xaEI1ehhjyE?si=368BiC_aTwmLkZhw
+
 ## Operating system concepts
 
 - **System calls** with `ctypes`, straight into `kernel32.dll`, `user32.dll`,
