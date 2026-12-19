@@ -14,7 +14,7 @@ frozen").
 
 ## Youtube Link
 
-[![Watch the demo video](https://img.youtube.com/vi/xaEI1ehhjyE/maxresdefault.jpg)](https://youtu.be/xaEI1ehhjyE)
+<a href="https://youtu.be/xaEI1ehhjyE"><img src="https://img.youtube.com/vi/xaEI1ehhjyE/maxresdefault.jpg" width="400" alt="Watch the demo video"></a>
 
 ## Operating system concepts
 
